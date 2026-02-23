@@ -1,0 +1,136 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UIThreadBlockingDemo.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,20"
+            Spacing="20">
+            
+            <Label
+                Text="UI Thread Blocking Demo"
+                Style="{StaticResource Headline}"
+                HorizontalOptions="Center"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label
+                Text="This app demonstrates UI thread blocking vs non-blocking operations"
+                Style="{StaticResource SubHeadline}"
+                HorizontalOptions="Center"
+                SemanticProperties.HeadingLevel="Level2" />
+
+            <!-- Activity Indicator to show UI responsiveness -->
+            <ActivityIndicator
+                x:Name="ActivitySpinner"
+                IsRunning="True"
+                Color="Blue"
+                HeightRequest="30"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="StatusLabel"
+                Text="UI is responsive - spinner should be animating"
+                HorizontalOptions="Center"
+                FontSize="16"
+                TextColor="Green" />
+
+            <!-- UI Blocking Demonstration -->
+            <Frame
+                BackgroundColor="LightCoral"
+                Padding="15"
+                CornerRadius="10"
+                Margin="0,20,0,10">
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        Text="⚠️ UI Thread Blocking"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Center" />
+                    
+                    <Label
+                        Text="This button will FREEZE the entire app for 5 seconds"
+                        HorizontalOptions="Center"
+                        FontSize="14" />
+                    
+                    <Button
+                        x:Name="BlockUIBtn"
+                        Text="Block UI Thread (5s)"
+                        BackgroundColor="Red"
+                        TextColor="White"
+                        Clicked="OnBlockUIClicked"
+                        HorizontalOptions="Fill" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Non-blocking Demonstration -->
+            <Frame
+                BackgroundColor="LightGreen"
+                Padding="15"
+                CornerRadius="10"
+                Margin="0,10,0,10">
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        Text="✅ Proper Async Operation"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Center" />
+                    
+                    <Label
+                        Text="This button performs a 5-second task WITHOUT freezing the UI"
+                        HorizontalOptions="Center"
+                        FontSize="14" />
+                    
+                    <Button
+                        x:Name="AsyncBtn"
+                        Text="Async Operation (5s)"
+                        BackgroundColor="Green"
+                        TextColor="White"
+                        Clicked="OnAsyncClicked"
+                        HorizontalOptions="Fill" />
+                    
+                    <ProgressBar
+                        x:Name="ProgressBar"
+                        Progress="0"
+                        ProgressColor="Green"
+                        HeightRequest="10" />
+                    
+                    <Label
+                        x:Name="ProgressLabel"
+                        Text="Ready"
+                        HorizontalOptions="Center"
+                        FontSize="14" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Additional UI Elements to test responsiveness -->
+            <Frame
+                BackgroundColor="LightBlue"
+                Padding="15"
+                CornerRadius="10"
+                Margin="0,10,0,0">
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        Text="🧪 Test UI Responsiveness"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Center" />
+                    
+                    <Entry
+                        x:Name="TestEntry"
+                        Placeholder="Try typing here during operations..."
+                        PlaceholderColor="Gray" />
+                    
+                    <Button
+                        x:Name="TapTestBtn"
+                        Text="Tap Counter: 0"
+                        BackgroundColor="Blue"
+                        TextColor="White"
+                        Clicked="OnTapTestClicked"
+                        HorizontalOptions="Fill" />
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
